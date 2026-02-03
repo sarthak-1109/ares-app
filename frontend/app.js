@@ -1,29 +1,29 @@
-const express = require('express');
-const axios = require('axios');
-const path = require('path');
-
+const express = require("express");
+const axios = require("axios");
 const app = express();
-const PORT = 7999;
 
-app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
+app.set("view engine", "ejs");
+app.use(express.urlencoded({ extended: true }));
 
-app.get('/', async (req, res) => {
-    try {
-        const response = await axios.get('http://host.docker.internal:5000/api');
+app.use(express.json());
 
-
-        console.log("DATA FROM FLASK 👉", response.data);
-
-        const names = response.data.data;
-        res.render('index', { names });
-
-    } catch (error) {
-        console.error("ERROR 👉", error.message);
-        res.send("Backend not reachable");
-    }
+app.get("/", (req, res) => {
+  res.render("index");
 });
 
-app.listen(PORT, () => {
-    console.log(`Frontend running at http://localhost:${PORT}`);
+app.post("/submit", async (req, res) => {
+  try {
+    const response = await axios.post("http://backend:5000/submit", {
+      name: req.body.name,
+      email: req.body.email
+    });
+
+    res.send(response.data);
+  } catch (error) {
+    res.send("Error connecting to backend");
+  }
+});
+
+app.listen(3000, () => {
+  console.log("Frontend running on port 3000");
 });

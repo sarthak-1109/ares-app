@@ -1,11 +1,11 @@
-FROM python:3.9-slim-buster
-
-ADD backend/requirements.txt /app/requirements.txt
-
-RUN pip install -r /app/requirements.txt
-
-ADD backend /app
+FROM python:3.10-slim
 
 WORKDIR /app
 
-CMD [ "python","app.py" ]
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY . .
+
+EXPOSE 5000
+CMD ["python", "app.py"]

@@ -1,11 +1,19 @@
-from flask import Flask, jsonify
-from business import get_data
+from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-@app.route("/api", methods=["GET"])
-def api():
-    return jsonify({"data": get_data()})
+@app.route("/submit", methods=["POST"])
+def submit():
+    data = request.get_json()   # <-- main change
+
+    name = data.get("name")
+    email = data.get("email")
+
+    return jsonify({
+        "message": "Data received successfully",
+        "name": name,
+        "email": email
+    })
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000)

@@ -1,17 +1,11 @@
 <!DOCTYPE html>
 <html>
-<head>
-    <title>Names List</title>
-</head>
 <body>
-    <h1>Names from Flask Backend</h1>
-
-    <ul>
-        <% names.forEach(name => { %>
-            <li><%= name %></li>
-        <% }) %>
-    </ul>
-
+  <h2>Submit Form</h2>
+  <form action="/submit" method="POST">
+    Name: <input type="text" name="name" required /><br><br>
+    Email: <input type="email" name="email" required /><br><br>
+    <button type="submit">Submit</button>
+  </form>
 </body>
 </html>
-

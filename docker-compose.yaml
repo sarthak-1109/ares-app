@@ -1,25 +1,14 @@
-version: '3.6'
-
 services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"     # Host:Container
+    depends_on:
+      - backend
+    restart: unless-stopped
+
   backend:
-    build: backend
+    build: ./backend
     ports:
       - "5000:5000"
-    volumes:
-      - ./backend:/app
-    networks:
-      - ares-network
-    
-
-  frontend:
-    build: frontend
-    ports:
-      - "7999:7999"
-    volumes:
-      - ./frontend:/app
-    networks:
-      - ares-network
-
-networks:
-  ares-network:
-    driver: bridge
+    restart: unless-stopped

@@ -1,7 +1,11 @@
-FROM node:16-alpine
-
-ADD frontend /app
+FROM node:18
 
 WORKDIR /app
 
-CMD [ "node","app.js" ]
+COPY package.json .
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+CMD ["node", "app.js"]
